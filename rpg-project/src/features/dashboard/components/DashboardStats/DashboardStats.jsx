@@ -1,4 +1,4 @@
-import "./DashboardStats.css";
+import "../DashboardStats.css";
 
 import DashboardStatCard from "../DashboardStatCard";
 
