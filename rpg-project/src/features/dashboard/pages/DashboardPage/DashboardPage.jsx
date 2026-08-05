@@ -1,36 +1,23 @@
 import { useEffect, useState } from "react";
-import { get, ref } from "firebase/database";
 
 import PageTitle from "../../../../components/PageTitle";
-import { database } from "../../../../firebase/database.js";
+import { getCharacters } from "../../services/dashboardService";
 
 function DashboardPage() {
-  const [connectionMessage, setConnectionMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [characters, setCharacters] = useState([]);
 
   useEffect(() => {
-    async function testFirebaseConnection() {
-      try {
-        const connectionReference = ref(database, "connectionTest/message");
+    async function loadCharacters() {
+      console.log("NEW DASHBOARD");
 
-        const snapshot = await get(connectionReference);
+      const data = await getCharacters();
 
-        if (!snapshot.exists()) {
-          setErrorMessage("The test data does not exist.");
-          return;
-        }
+      console.log(data);
 
-        setConnectionMessage(snapshot.val());
-      } catch (error) {
-        console.error(error);
-        setErrorMessage("Firebase connection failed.");
-      } finally {
-        setIsLoading(false);
-      }
+      setCharacters(data);
     }
 
-    testFirebaseConnection();
+    loadCharacters();
   }, []);
 
   return (
@@ -40,11 +27,9 @@ function DashboardPage() {
         description="Overview of your dungeon management system."
       />
 
-      {isLoading && <p>Connecting to Firebase...</p>}
+      <h2>Characters loaded:</h2>
 
-      {errorMessage && <p>{errorMessage}</p>}
-
-      {connectionMessage && <p>{connectionMessage}</p>}
+      <p>{characters.length}</p>
     </section>
   );
 }
