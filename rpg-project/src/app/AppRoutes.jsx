@@ -1,0 +1,40 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+
+import Layout from "../layout/Layout";
+
+import { CharactersPage, CharacterDetailsPage } from "../features/characters";
+
+import DungeonsPage from "../features/dungeons/pages/DungeonsPage/DungeonsPage.jsx";
+import DungeonDetailsPage from "../features/dungeons/pages/DungeonDetailsPage/DungeonDetailsPage.jsx";
+
+import QuestsPage from "../features/quests/pages/QuestsPage/QuestsPage.jsx";
+import EventsPage from "../features/events/pages/EventsPage/EventsPage.jsx";
+import DashboardPage from "../features/dashboard/pages/DashboardPage/DashboardPage.jsx";
+import ShopPage from "../features/shop/pages/ShopPage/ShopPage.jsx";
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Navigate to="/dashboard" replace />} />
+
+        <Route path="dashboard" element={<DashboardPage />} />
+
+        <Route path="characters" element={<CharactersPage />} />
+        <Route
+          path="characters/:characterId"
+          element={<CharacterDetailsPage />}
+        />
+
+        <Route path="dungeons" element={<DungeonsPage />} />
+        <Route path="dungeons/:dungeonId" element={<DungeonDetailsPage />} />
+
+        <Route path="quests" element={<QuestsPage />} />
+        <Route path="events" element={<EventsPage />} />
+        <Route path="shop" element={<ShopPage />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export default AppRoutes;

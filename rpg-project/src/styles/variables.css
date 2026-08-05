@@ -1,0 +1,20 @@
+:root {
+  --color-background: #090806;
+  --color-sidebar: #11100d;
+  --color-surface: #191611;
+  --color-surface-light: #242018;
+
+  --color-border: #3a3020;
+  --color-gold-dark: #9f7b32;
+  --color-gold: #c69a3a;
+  --color-gold-light: #ebca72;
+
+  --color-text: #f2ead8;
+  --color-text-muted: #a99f8b;
+
+  --color-danger: #a64242;
+  --color-success: #4f7c54;
+
+  --border-radius-small: 4px;
+  --border-radius-medium: 8px;
+}

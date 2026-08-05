@@ -1,0 +1,70 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 28px 18px;
+  border-right: 1px solid var(--color-border);
+  background-color: var(--color-sidebar);
+}
+
+.sidebar-brand {
+  padding: 0 10px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-brand h1 {
+  margin-bottom: 6px;
+  color: var(--color-gold-light);
+  font-size: 24px;
+}
+
+.sidebar-brand p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.sidebar-link {
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.sidebar-link:hover {
+  border-color: var(--color-border);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.sidebar-link-active {
+  border-color: var(--color-gold-dark);
+  color: var(--color-gold-light);
+  background-color: var(--color-surface-light);
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .sidebar-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

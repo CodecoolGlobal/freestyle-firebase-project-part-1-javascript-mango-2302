@@ -1,0 +1,22 @@
+:root {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, #211b11 0%, transparent 35%),
+    var(--color-background);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
