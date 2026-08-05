@@ -1,0 +1,28 @@
+.dashboard-stat-card {
+  width: 220px;
+
+  padding: 20px;
+
+  border: 1px solid #7b6233;
+
+  border-radius: 10px;
+
+  background: #17130d;
+
+  color: #f4e3b2;
+
+  text-align: center;
+}
+
+.dashboard-stat-icon {
+  font-size: 2rem;
+}
+
+.dashboard-stat-card h3 {
+  margin: 10px 0;
+}
+
+.dashboard-stat-card p {
+  font-size: 2rem;
+  font-weight: bold;
+}

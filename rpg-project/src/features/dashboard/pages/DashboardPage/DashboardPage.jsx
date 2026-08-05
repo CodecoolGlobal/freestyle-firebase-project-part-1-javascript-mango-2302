@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import PageTitle from "../../../../components/PageTitle";
+import DashboardStatCard from "../../components/DashboardStatCard";
 import { getCharacters } from "../../services/dashboardService";
 
 function DashboardPage() {
@@ -27,9 +28,11 @@ function DashboardPage() {
         description="Overview of your dungeon management system."
       />
 
-      <h2>Characters loaded:</h2>
-
-      <p>{characters.length}</p>
+      <DashboardStatCard
+        title="Characters"
+        value={characters.length}
+        icon="👥"
+      />
     </section>
   );
 }
