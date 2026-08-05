@@ -1,6 +1,8 @@
 import "./DashboardStatCard.css";
 
-function DashboardStatCard({ title, value, icon }) {
+function DashboardStatCard({ stat }) {
+  const { title, value, icon } = stat;
+
   return (
     <article className="dashboard-stat-card">
       <span className="dashboard-stat-icon">{icon}</span>

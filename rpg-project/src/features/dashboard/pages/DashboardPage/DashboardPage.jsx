@@ -1,37 +1,46 @@
 import { useEffect, useState } from "react";
 
 import PageTitle from "../../../../components/PageTitle";
-import DashboardStatCard from "../../components/DashboardStatCard";
-import { getCharacters } from "../../services/dashboardService";
+import DashboardStats from "../../components/DashboardStats";
+import { getDashboardData } from "../../services/dashboardService";
+import "./DashboardPage.css";
+
+const initialDashboardData = {
+  characters: [],
+  dungeons: [],
+  quests: [],
+  enemies: [],
+  bosses: [],
+  items: [],
+};
 
 function DashboardPage() {
-  const [characters, setCharacters] = useState([]);
+  const [dashboardData, setDashboardData] = useState(initialDashboardData);
 
   useEffect(() => {
-    async function loadCharacters() {
-      console.log("NEW DASHBOARD");
+    async function loadDashboardData() {
+      const data = await getDashboardData();
 
-      const data = await getCharacters();
-
-      console.log(data);
-
-      setCharacters(data);
+      setDashboardData(data);
     }
 
-    loadCharacters();
+    loadDashboardData();
   }, []);
 
   return (
-    <section>
+    <section className="dashboard-page">
       <PageTitle
         title="Dashboard"
         description="Overview of your dungeon management system."
       />
 
-      <DashboardStatCard
-        title="Characters"
-        value={characters.length}
-        icon="👥"
+      <DashboardStats
+        characters={dashboardData.characters}
+        dungeons={dashboardData.dungeons}
+        quests={dashboardData.quests}
+        enemies={dashboardData.enemies}
+        bosses={dashboardData.bosses}
+        items={dashboardData.items}
       />
     </section>
   );
