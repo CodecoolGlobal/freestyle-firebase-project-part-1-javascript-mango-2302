@@ -1,1 +1,136 @@
-/* Feature-specific page styles belong here. */
+.dungeons-page {
+  min-height: 100%;
+  background:
+    linear-gradient(rgba(9, 8, 5, 0.84), rgba(9, 8, 5, 0.94)),
+    url("../../../../assets/backgrounds/dungeons-background.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.dungeon-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.dungeon-filters label {
+  color: #e7c879;
+  font-weight: 700;
+}
+
+.dungeon-filters select {
+  min-width: 180px;
+  padding: 0.65rem 0.8rem;
+  color: #f7edd5;
+  background-color: #18150f;
+  border: 1px solid #8a6a2f;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dungeon-filters select:focus {
+  outline: 2px solid #d6a83e;
+  outline-offset: 2px;
+}
+
+.dungeon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.dungeon-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem;
+  background: linear-gradient(
+    145deg,
+    rgba(42, 35, 23, 0.96),
+    rgba(19, 17, 13, 0.96)
+  );
+  border: 1px solid #6f5525;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.dungeon-card-image {
+  width: calc(100% + 2.5rem);
+  height: 190px;
+  margin: -1.25rem -1.25rem 1.25rem;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(214, 168, 62, 0.45);
+}
+
+.dungeon-card:hover {
+  transform: translateY(-4px);
+  border-color: #d6a83e;
+}
+
+.dungeon-card h2 {
+  margin: 0 0 1rem;
+  color: #f1ce71;
+  font-size: 1.4rem;
+}
+
+.dungeon-card p {
+  margin: 0.35rem 0;
+}
+
+.dungeon-card > div {
+  margin: 0.75rem 0 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(214, 168, 62, 0.25);
+}
+
+.dungeon-card a {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.65rem 1rem;
+  color: #17130b;
+  background-color: #d6a83e;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dungeon-card a:hover {
+  background-color: #f1ce71;
+}
+
+.dungeon-card a:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .dungeon-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dungeon-filters select {
+    width: 100%;
+  }
+
+  .dungeon-list {
+    grid-template-columns: 1fr;
+  }
+
+  .dungeon-card {
+    padding: 1rem;
+  }
+
+  .dungeon-card-image {
+    width: calc(100% + 2rem);
+    height: 170px;
+    margin: -1rem -1rem 1rem;
+  }
+}
