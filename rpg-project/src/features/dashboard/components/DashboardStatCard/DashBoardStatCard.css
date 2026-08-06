@@ -1,0 +1,92 @@
+.dashboard-stat-card {
+  position: relative;
+  min-height: 224px;
+  padding: 24px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid rgba(159, 123, 50, 0.62);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(235, 202, 114, 0.1), transparent 34%),
+    linear-gradient(145deg, rgba(235, 202, 114, 0.04), transparent 48%),
+    rgba(25, 22, 17, 0.94);
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(235, 202, 114, 0.025);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.dashboard-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-light), transparent);
+  opacity: 0.46;
+}
+
+.dashboard-stat-card-link:hover,
+.dashboard-stat-card-link:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--color-gold-light);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.42),
+    0 0 24px rgba(198, 154, 58, 0.13);
+  outline: none;
+}
+
+.dashboard-stat-copy {
+  min-width: 0;
+}
+
+.dashboard-stat-card h3 {
+  margin: 0;
+  color: var(--color-gold-light);
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.dashboard-stat-card .dashboard-stat-copy p {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dashboard-stat-card > strong {
+  grid-column: 1 / -1;
+  align-self: end;
+  color: #fff1c9;
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.dashboard-stat-action {
+  grid-column: 1 / -1;
+  justify-self: end;
+  color: var(--color-gold);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.dashboard-stat-card-link:hover .dashboard-stat-action,
+.dashboard-stat-card-link:focus-visible .dashboard-stat-action {
+  opacity: 1;
+}

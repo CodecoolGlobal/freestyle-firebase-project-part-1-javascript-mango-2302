@@ -1,0 +1,119 @@
+.dashboard-hero {
+  position: relative;
+  min-height: 290px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(28px, 5vw, 54px);
+  border: 1px solid rgba(198, 154, 58, 0.42);
+  border-radius: 18px;
+  background-image: url("../../../../assets/backgrounds/dashboard-background.png");
+  background-position: center 42%;
+  background-size: cover;
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.38),
+    inset 0 0 0 1px rgba(235, 202, 114, 0.04);
+  isolation: isolate;
+}
+
+.dashboard-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(6, 5, 4, 0.96) 0%, rgba(6, 5, 4, 0.78) 48%, rgba(6, 5, 4, 0.2) 100%),
+    linear-gradient(0deg, rgba(7, 6, 4, 0.9), transparent 65%);
+}
+
+.dashboard-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 75% 35%, rgba(235, 202, 114, 0.16), transparent 28%),
+    repeating-linear-gradient(135deg, transparent 0 22px, rgba(235, 202, 114, 0.018) 22px 23px);
+}
+
+.dashboard-hero-content {
+  max-width: 720px;
+}
+
+.dashboard-hero-eyebrow {
+  margin: 0 0 10px;
+  color: var(--color-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.dashboard-hero h1 {
+  max-width: 640px;
+  margin: 0;
+  color: #fff4d5;
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 600;
+  line-height: 0.98;
+  text-wrap: balance;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+}
+
+.dashboard-hero-description {
+  max-width: 620px;
+  margin: 22px 0 0;
+  color: rgba(242, 234, 216, 0.78);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.dashboard-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.dashboard-hero-meta span {
+  padding: 8px 12px;
+  border: 1px solid rgba(198, 154, 58, 0.3);
+  border-radius: 999px;
+  background: rgba(8, 7, 5, 0.62);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  backdrop-filter: blur(5px);
+}
+
+.dashboard-hero-emblem {
+  align-self: center;
+  padding-right: clamp(0px, 3vw, 34px);
+  animation: dashboard-emblem-float 3.8s ease-in-out infinite;
+}
+
+@keyframes dashboard-emblem-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-hero-emblem { animation: none; }
+}
+
+@media (max-width: 760px) {
+  .dashboard-hero {
+    min-height: 330px;
+    align-items: flex-end;
+  }
+
+  .dashboard-hero-emblem {
+    display: none;
+  }
+
+  .dashboard-hero::after {
+    background: linear-gradient(0deg, rgba(6, 5, 4, 0.97), rgba(6, 5, 4, 0.48));
+  }
+}
