@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 
-import LoadingSpinner from "../../../../components/LoadingSpinner/LoadingSpinner.jsx";
+import LoadingSpinner from "../../../../components/LoadingSpinner";
 import PageTitle from "../../../../components/PageTitle";
 
+import DashboardEmptyState from "../../components/DashboardEmptyState";
 import DashboardStats from "../../components/DashboardStats";
 import DashboardSummary from "../../components/DashboardSummary";
-
-import { getDashboardData } from "../../services/dashboardService";
-import { createDashboardSummary } from "../../utils/createDashboardSummary";
+import { getDashboardData } from "../../services/dashboardService.js";
+import { createDashboardSummary } from "../../utils/createDashboardSummary.js";
 
 import "./DashboardPage.css";
 
@@ -28,13 +28,12 @@ function DashboardPage() {
   useEffect(() => {
     async function loadDashboardData() {
       try {
+        setErrorMessage("");
         const data = await getDashboardData();
-
         setDashboardData(data);
       } catch (error) {
-        console.error(error);
-
-        setErrorMessage("Unable to load dashboard.");
+        console.error("Unable to load dashboard:", error);
+        setErrorMessage("Unable to load dashboard. Please try again later.");
       } finally {
         setIsLoading(false);
       }
@@ -43,31 +42,15 @@ function DashboardPage() {
     loadDashboardData();
   }, []);
 
+  const hasDashboardData = Object.values(dashboardData).some(
+    (collection) => collection.length > 0,
+  );
+
   const dashboardSummary = createDashboardSummary({
     characters: dashboardData.characters,
     quests: dashboardData.quests,
+    dungeons: dashboardData.dungeons,
   });
-
-  if (isLoading) {
-    return (
-      <section className="dashboard-page">
-        <LoadingSpinner />
-      </section>
-    );
-  }
-
-  if (errorMessage) {
-    return (
-      <section className="dashboard-page">
-        <PageTitle
-          title="Dashboard"
-          description="Overview of your dungeon management system."
-        />
-
-        <p>{errorMessage}</p>
-      </section>
-    );
-  }
 
   return (
     <section className="dashboard-page">
@@ -76,16 +59,25 @@ function DashboardPage() {
         description="Overview of your dungeon management system."
       />
 
-      <DashboardStats
-        characters={dashboardData.characters}
-        dungeons={dashboardData.dungeons}
-        quests={dashboardData.quests}
-        enemies={dashboardData.enemies}
-        bosses={dashboardData.bosses}
-        items={dashboardData.items}
-      />
+      {isLoading && <LoadingSpinner />}
 
-      <DashboardSummary summary={dashboardSummary} />
+      {!isLoading && errorMessage && (
+        <div className="dashboard-error" role="alert">
+          <h2>Something went wrong</h2>
+          <p>{errorMessage}</p>
+        </div>
+      )}
+
+      {!isLoading && !errorMessage && !hasDashboardData && (
+        <DashboardEmptyState />
+      )}
+
+      {!isLoading && !errorMessage && hasDashboardData && (
+        <>
+          <DashboardStats dashboardData={dashboardData} />
+          <DashboardSummary summary={dashboardSummary} />
+        </>
+      )}
     </section>
   );
 }

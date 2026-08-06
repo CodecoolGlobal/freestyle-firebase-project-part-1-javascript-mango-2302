@@ -10,7 +10,11 @@ async function getCollection(collectionName) {
     return [];
   }
 
-  return Object.values(snapshot.val());
+  const collectionData = snapshot.val();
+
+  return Array.isArray(collectionData)
+    ? collectionData.filter(Boolean)
+    : Object.values(collectionData);
 }
 
 export async function getDashboardData() {

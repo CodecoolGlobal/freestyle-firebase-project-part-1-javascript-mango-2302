@@ -1,1 +1,1 @@
-export { default } from "./DashboardSummary";
+export { default } from "./DashboardSummary.jsx";

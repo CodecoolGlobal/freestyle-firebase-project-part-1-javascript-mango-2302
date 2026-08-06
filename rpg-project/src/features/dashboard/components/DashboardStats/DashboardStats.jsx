@@ -2,49 +2,46 @@ import DashboardStatCard from "../DashboardStatCard";
 
 import "./DashboardStats.css";
 
-function DashboardStats({
-  characters,
-  dungeons,
-  quests,
-  enemies,
-  bosses,
-  items,
-}) {
+function DashboardStats({ dashboardData }) {
   const stats = [
     {
       title: "Characters",
-      value: characters.length,
+      value: dashboardData.characters.length,
       icon: "👥",
+      path: "/characters",
     },
     {
       title: "Dungeons",
-      value: dungeons.length,
+      value: dashboardData.dungeons.length,
       icon: "🏰",
+      path: "/dungeons",
     },
     {
       title: "Quests",
-      value: quests.length,
+      value: dashboardData.quests.length,
       icon: "📜",
+      path: "/quests",
     },
     {
       title: "Enemies",
-      value: enemies.length,
+      value: dashboardData.enemies.length,
       icon: "👹",
     },
     {
       title: "Bosses",
-      value: bosses.length,
+      value: dashboardData.bosses.length,
       icon: "👑",
     },
     {
       title: "Items",
-      value: items.length,
+      value: dashboardData.items.length,
       icon: "🎒",
+      path: "/shop",
     },
   ];
 
   return (
-    <section className="dashboard-stats">
+    <section className="dashboard-stats" aria-label="Dashboard statistics">
       {stats.map((stat) => (
         <DashboardStatCard key={stat.title} stat={stat} />
       ))}
