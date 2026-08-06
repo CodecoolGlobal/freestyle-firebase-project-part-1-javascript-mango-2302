@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 
 import LoadingSpinner from "../../../../components/LoadingSpinner";
-import PageTitle from "../../../../components/PageTitle";
-
 import DashboardEmptyState from "../../components/DashboardEmptyState";
+import DashboardHero from "../../components/DashboardHero";
 import DashboardStats from "../../components/DashboardStats";
 import DashboardSummary from "../../components/DashboardSummary";
 import { getDashboardData } from "../../services/dashboardService.js";
@@ -54,29 +53,28 @@ function DashboardPage() {
 
   return (
     <section className="dashboard-page">
-      <PageTitle
-        title="Dashboard"
-        description="Overview of your dungeon management system."
+      <DashboardHero
+        characterCount={dashboardData.characters.length}
+        availableDungeonCount={dashboardSummary.availableDungeons}
       />
 
       {isLoading && <LoadingSpinner />}
 
       {!isLoading && errorMessage && (
         <div className="dashboard-error" role="alert">
-          <h2>Something went wrong</h2>
+          <p className="dashboard-error-eyebrow">Connection interrupted</p>
+          <h2>The command hall could not be opened</h2>
           <p>{errorMessage}</p>
         </div>
       )}
 
-      {!isLoading && !errorMessage && !hasDashboardData && (
-        <DashboardEmptyState />
-      )}
+      {!isLoading && !errorMessage && !hasDashboardData && <DashboardEmptyState />}
 
       {!isLoading && !errorMessage && hasDashboardData && (
-        <>
+        <div className="dashboard-content-reveal">
           <DashboardStats dashboardData={dashboardData} />
           <DashboardSummary summary={dashboardSummary} />
-        </>
+        </div>
       )}
     </section>
   );

@@ -1,3 +1,10 @@
+import availableIcon from "../../../../assets/icons/dashboard/available.svg";
+import championIcon from "../../../../assets/icons/dashboard/champion.svg";
+import completedIcon from "../../../../assets/icons/dashboard/completed.svg";
+import goldIcon from "../../../../assets/icons/dashboard/gold.svg";
+import levelIcon from "../../../../assets/icons/dashboard/level.svg";
+import DashboardIcon from "../DashboardIcon";
+
 import "./DashboardSummary.css";
 
 function DashboardSummary({ summary }) {
@@ -12,41 +19,34 @@ function DashboardSummary({ summary }) {
   } = summary;
 
   const summaryItems = [
-    {
-      label: "Total Gold",
-      value: totalGold.toLocaleString(),
-      icon: "💰",
-    },
-    {
-      label: "Average Level",
-      value: averageLevel.toFixed(1),
-      icon: "⭐",
-    },
+    { label: "Total Gold", value: totalGold.toLocaleString(), icon: goldIcon },
+    { label: "Average Level", value: averageLevel.toFixed(1), icon: levelIcon },
     {
       label: "Completed Quests",
       value: `${completedQuests} / ${totalQuests}`,
-      icon: "📜",
+      icon: completedIcon,
     },
     {
       label: "Available Dungeons",
       value: `${availableDungeons} / ${totalDungeons}`,
-      icon: "🏰",
+      icon: availableIcon,
     },
   ];
 
   return (
     <section className="dashboard-summary">
       <div className="dashboard-summary-header">
-        <p>Guild overview</p>
-        <h2>Dungeon Summary</h2>
+        <div>
+          <p>Guild performance</p>
+          <h2>Expedition readiness</h2>
+        </div>
+        <span>Calculated from current records</span>
       </div>
 
       <div className="dashboard-summary-grid">
         {summaryItems.map((item) => (
           <article className="dashboard-summary-item" key={item.label}>
-            <span className="dashboard-summary-icon" aria-hidden="true">
-              {item.icon}
-            </span>
+            <DashboardIcon src={item.icon} size="small" />
             <div>
               <p>{item.label}</p>
               <strong>{item.value}</strong>
@@ -56,14 +56,15 @@ function DashboardSummary({ summary }) {
       </div>
 
       <article className="dashboard-featured-character">
-        <span aria-hidden="true">⚔️</span>
+        <DashboardIcon src={championIcon} size="medium" />
         <div>
-          <p>Highest Level Character</p>
+          <p>Guild Champion</p>
           <strong>
             {highestLevelCharacter
               ? `${highestLevelCharacter.name} — Level ${highestLevelCharacter.level}`
               : "No character data"}
           </strong>
+          <span>The most advanced adventurer currently serving the guild.</span>
         </div>
       </article>
     </section>

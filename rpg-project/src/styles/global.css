@@ -20,3 +20,13 @@ a {
 button {
   cursor: pointer;
 }
+
+::selection {
+  color: #160f05;
+  background: var(--color-gold-light);
+}
+
+* {
+  scrollbar-color: var(--color-gold-dark) var(--color-sidebar);
+  scrollbar-width: thin;
+}

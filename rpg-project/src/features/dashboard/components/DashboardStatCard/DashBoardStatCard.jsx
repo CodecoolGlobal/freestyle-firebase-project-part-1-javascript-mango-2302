@@ -1,17 +1,23 @@
 import { Link } from "react-router-dom";
 
+import DashboardIcon from "../DashboardIcon";
+import { useCountUp } from "../../hooks/useCountUp.js";
+
 import "./DashboardStatCard.css";
 
 function DashboardStatCard({ stat }) {
-  const { title, value, icon, path } = stat;
+  const { title, value, icon, path, description } = stat;
+  const animatedValue = useCountUp(value);
 
   const content = (
     <>
-      <span className="dashboard-stat-icon" aria-hidden="true">
-        {icon}
-      </span>
-      <h3>{title}</h3>
-      <p>{value}</p>
+      <DashboardIcon src={icon} size="medium" />
+      <div className="dashboard-stat-copy">
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </div>
+      <strong>{animatedValue}</strong>
+      {path && <span className="dashboard-stat-action">Explore →</span>}
     </>
   );
 
