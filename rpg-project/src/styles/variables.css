@@ -18,3 +18,8 @@
   --border-radius-small: 4px;
   --border-radius-medium: 8px;
 }
+
+:root {
+  --color-gold-soft: rgba(198, 154, 58, 0.16);
+  --shadow-panel: 0 18px 42px rgba(0, 0, 0, 0.3);
+}

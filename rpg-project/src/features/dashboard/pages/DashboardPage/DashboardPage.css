@@ -1,1 +1,51 @@
-/* Feature-specific page styles belong here. */
+.dashboard-page {
+  position: relative;
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+}
+
+.dashboard-page::before {
+  content: "";
+  position: fixed;
+  inset: 72px 0 0 260px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(9, 8, 6, 0.91), rgba(9, 8, 6, 0.96)),
+    url("../../../../assets/backgrounds/world-map.jpg") center / cover fixed;
+  opacity: 0.64;
+}
+
+.dashboard-content-reveal {
+  animation: dashboard-content-enter 420ms ease-out both;
+}
+
+.dashboard-error {
+  margin-top: 30px;
+  padding: 32px;
+  border: 1px solid var(--color-danger);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(166, 66, 66, 0.16), transparent 55%),
+    rgba(23, 13, 12, 0.92);
+}
+
+.dashboard-error h2,
+.dashboard-error p { margin: 0; }
+.dashboard-error h2 { margin-top: 6px; color: var(--color-text); }
+.dashboard-error > p:last-child { margin-top: 10px; color: var(--color-text-muted); }
+.dashboard-error-eyebrow { color: #d78573; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+
+@keyframes dashboard-content-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-content-reveal { animation: none; }
+}
+
+@media (max-width: 800px) {
+  .dashboard-page::before { inset: 0; }
+}
