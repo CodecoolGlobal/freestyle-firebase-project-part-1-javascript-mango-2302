@@ -307,3 +307,60 @@
     padding: 1.1rem;
   }
 }
+.dungeon-details-page .dungeon-back-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.dungeon-details-page .dungeon-back-links .back-to-dungeons {
+  margin-bottom: 0;
+}
+
+.dungeon-details-page .back-to-map {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  color: var(--color-gold-light);
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 999px;
+  background: rgba(25, 22, 17, 0.92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dungeon-details-page .back-to-map:hover {
+  color: #17130b;
+  background-color: var(--color-gold-light);
+  box-shadow: 0 6px 18px rgba(214, 168, 62, 0.3);
+  transform: translateX(-4px);
+}
+
+.dungeon-details-page .back-to-map:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .dungeon-details-page .dungeon-back-links {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dungeon-details-page .dungeon-back-links .back-to-dungeons,
+  .dungeon-details-page .dungeon-back-links .back-to-map {
+    justify-content: center;
+    width: 100%;
+  }
+}
