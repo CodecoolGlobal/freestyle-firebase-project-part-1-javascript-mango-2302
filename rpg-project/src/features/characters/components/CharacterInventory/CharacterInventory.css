@@ -1,0 +1,83 @@
+.character-inventory__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.character-inventory__heading > span {
+  padding: 6px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.character-inventory__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inventory-slot {
+  position: relative;
+  display: grid;
+  min-height: 112px;
+  padding: 16px;
+  align-content: center;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  background: rgba(9, 8, 6, 0.38);
+  text-align: center;
+}
+
+.inventory-slot__number {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  color: #665f52;
+  font-size: 0.65rem;
+}
+
+.inventory-slot__empty {
+  color: #605a50;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.inventory-slot--filled {
+  border-style: solid;
+  border-color: var(--color-gold-dark);
+  background: linear-gradient(145deg, rgba(198, 154, 58, 0.1), rgba(9, 8, 6, 0.55));
+}
+
+.inventory-slot strong {
+  color: var(--color-gold-light);
+  font-size: 0.85rem;
+}
+
+.inventory-slot small {
+  margin-top: 5px;
+  color: var(--color-text-muted);
+}
+
+.inventory-slot__quantity {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .character-inventory__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .character-inventory__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

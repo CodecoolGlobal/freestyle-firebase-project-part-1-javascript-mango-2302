@@ -1,10 +1,39 @@
-export function calculateDashboardStatistics(characters = [], quests = []) {
-  const completedQuests = quests.filter((quest) => quest.completed).length;
-  const totalGold = characters.reduce((sum, character) => sum + (character.gold ?? 0), 0);
+import { get, ref } from "firebase/database";
+
+import { database } from "../../../firebase/database.js";
+
+async function getCollection(collectionName) {
+  const collectionReference = ref(database, collectionName);
+  const snapshot = await get(collectionReference);
+
+  if (!snapshot.exists()) {
+    return [];
+  }
+
+  const collectionData = snapshot.val();
+
+  return Array.isArray(collectionData)
+    ? collectionData.filter(Boolean)
+    : Object.values(collectionData);
+}
+
+export async function getDashboardData() {
+  const [characters, dungeons, quests, enemies, bosses, items] =
+    await Promise.all([
+      getCollection("characters"),
+      getCollection("dungeons"),
+      getCollection("quests"),
+      getCollection("enemies"),
+      getCollection("bosses"),
+      getCollection("items"),
+    ]);
 
   return {
-    characterCount: characters.length,
-    completedQuests,
-    totalGold,
+    characters,
+    dungeons,
+    quests,
+    enemies,
+    bosses,
+    items,
   };
 }

@@ -1,20 +1,102 @@
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 
-import PageTitle from "../../../../components/PageTitle";
+import LoadingSpinner from "../../../../components/LoadingSpinner";
+import CharacterEquipment from "../../components/CharacterEquipment";
+import CharacterInventory from "../../components/CharacterInventory";
+import CharacterPortrait from "../../components/CharacterPortrait";
+import CharacterSkills from "../../components/CharacterSkills";
+import CharacterStats from "../../components/CharacterStats";
+import { getCharacterDetails } from "../../services/characterService";
 
 import "./CharacterDetailsPage.css";
 
 function CharacterDetailsPage() {
   const { characterId } = useParams();
 
-  return (
-    <section>
-      <PageTitle
-        title="Character details"
-        description={`Selected character: ${characterId}`}
-      />
+  const [details, setDetails] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
 
-      <p>Character details development starts here.</p>
+  useEffect(() => {
+    async function loadDetails() {
+      try {
+        const data = await getCharacterDetails(characterId);
+
+        if (!data) {
+          setErrorMessage("Character not found.");
+          return;
+        }
+
+        setDetails(data);
+      } catch (error) {
+        console.error(error);
+        setErrorMessage("Could not load character details.");
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadDetails();
+  }, [characterId]);
+
+  if (isLoading) {
+    return <LoadingSpinner message="Opening the character record..." />;
+  }
+
+  if (errorMessage || !details) {
+    return (
+      <section className="character-details-page character-details-page__error">
+        <h1>Character unavailable</h1>
+        <p>{errorMessage}</p>
+        <Link to="/characters">Back to characters</Link>
+      </section>
+    );
+  }
+
+  const { character, inventory, skills } = details;
+
+  return (
+    <section className="character-details-page">
+      <Link className="character-details-page__back" to="/characters">
+        ← Back to characters
+      </Link>
+
+      <header className="character-details-hero">
+        <CharacterPortrait character={character} />
+
+        <div className="character-details-hero__content">
+          <p className="character-details-hero__eyebrow">Guild adventurer</p>
+          <h1>{character.name}</h1>
+          <p className="character-details-hero__subtitle">
+            {character.class} · Level {character.level}
+          </p>
+
+          <div className="character-details-hero__badges">
+            <span>{character.hp} HP</span>
+            <span>{character.mana ?? 0} Mana</span>
+            <span>{Number(character.gold ?? 0).toLocaleString()} Gold</span>
+          </div>
+
+          <p className="character-details-hero__description">
+            A level {character.level} {character.class.toLowerCase()} currently
+            awaiting the next guild assignment. Equipment and inventory are shown
+            exactly as stored in Firebase.
+          </p>
+        </div>
+      </header>
+
+      <div className="character-details-layout">
+        <div className="character-details-layout__main">
+          <CharacterStats character={character} />
+          <CharacterSkills skills={skills} />
+          <CharacterInventory inventory={inventory} />
+        </div>
+
+        <aside>
+          <CharacterEquipment equipment={character.equipment} />
+        </aside>
+      </div>
     </section>
   );
 }
