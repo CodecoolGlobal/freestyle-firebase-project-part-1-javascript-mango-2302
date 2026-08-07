@@ -1,10 +1,16 @@
-import CharacterCard from "../CharacterCard/CharacterCard";
+import CharacterCard from "../CharacterCard";
 
 import "./CharacterList.css";
 
 function CharacterList({ characters }) {
   if (characters.length === 0) {
-    return <p>No characters found.</p>;
+    return (
+      <div className="character-list-empty">
+        <span aria-hidden="true">⚔</span>
+        <h2>No adventurers found</h2>
+        <p>Try another search or remove one of the active filters.</p>
+      </div>
+    );
   }
 
   return (

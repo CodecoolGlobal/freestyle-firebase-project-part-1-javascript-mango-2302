@@ -1,0 +1,48 @@
+.character-equipment__grid {
+  display: grid;
+  gap: 12px;
+}
+
+.equipment-slot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 14px;
+  border: 1px dashed var(--color-border);
+  border-radius: 9px;
+  background: rgba(9, 8, 6, 0.38);
+}
+
+.equipment-slot > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-gold-dark);
+  font-size: 1.25rem;
+}
+
+.equipment-slot p {
+  margin: 0 0 4px;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.equipment-slot strong {
+  color: #787164;
+  font-weight: 600;
+}
+
+.equipment-slot--filled {
+  border-style: solid;
+  border-color: var(--color-gold-dark);
+}
+
+.equipment-slot--filled strong {
+  color: var(--color-gold-light);
+}

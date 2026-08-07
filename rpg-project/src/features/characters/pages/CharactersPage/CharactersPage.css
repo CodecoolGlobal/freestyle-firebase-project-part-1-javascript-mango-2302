@@ -1,0 +1,50 @@
+.characters-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.characters-page__hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 210px;
+  margin: -28px -28px 0;
+  padding: 48px 28px 32px;
+  border-bottom: 1px solid var(--color-border);
+  background:
+    linear-gradient(90deg, rgba(9, 8, 6, 0.94), rgba(9, 8, 6, 0.58)),
+    url("../../../../assets/backgrounds/characters-background.jpg") center 30% / cover;
+}
+
+.characters-page__hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 60px;
+  background: linear-gradient(transparent, var(--color-background));
+  pointer-events: none;
+}
+
+.characters-page__hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.characters-page__error {
+  margin-top: 30px;
+  padding: 32px;
+  border: 1px solid var(--color-danger);
+  border-radius: 12px;
+  background: rgba(166, 66, 66, 0.1);
+}
+
+.characters-page__error h2 {
+  margin-top: 0;
+  color: #d28a8a;
+}
+
+.characters-page__error p {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}

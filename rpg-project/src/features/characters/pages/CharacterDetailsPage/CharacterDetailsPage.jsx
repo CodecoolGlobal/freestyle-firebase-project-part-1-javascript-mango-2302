@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-import PageTitle from "../../../../components/PageTitle";
-import CharacterStats from "../../components/CharacterStats/CharacterStats";
-import CharacterSkills from "../../components/CharacterSkills/CharacterSkills";
-import CharacterInventory from "../../components/CharacterInventory/CharacterInventory";
+import LoadingSpinner from "../../../../components/LoadingSpinner";
+import CharacterEquipment from "../../components/CharacterEquipment";
+import CharacterInventory from "../../components/CharacterInventory";
+import CharacterPortrait from "../../components/CharacterPortrait";
+import CharacterSkills from "../../components/CharacterSkills";
+import CharacterStats from "../../components/CharacterStats";
 import { getCharacterDetails } from "../../services/characterService";
 
 import "./CharacterDetailsPage.css";
@@ -14,7 +16,7 @@ function CharacterDetailsPage() {
 
   const [details, setDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     async function loadDetails() {
@@ -22,14 +24,14 @@ function CharacterDetailsPage() {
         const data = await getCharacterDetails(characterId);
 
         if (!data) {
-          setError("Character not found.");
+          setErrorMessage("Character not found.");
           return;
         }
 
         setDetails(data);
       } catch (error) {
-        setError("Could not load character details.");
         console.error(error);
+        setErrorMessage("Could not load character details.");
       } finally {
         setIsLoading(false);
       }
@@ -39,27 +41,62 @@ function CharacterDetailsPage() {
   }, [characterId]);
 
   if (isLoading) {
-    return <p>Loading character…</p>;
+    return <LoadingSpinner message="Opening the character record..." />;
   }
 
-  if (error) {
-    return <p>{error}</p>;
+  if (errorMessage || !details) {
+    return (
+      <section className="character-details-page character-details-page__error">
+        <h1>Character unavailable</h1>
+        <p>{errorMessage}</p>
+        <Link to="/characters">Back to characters</Link>
+      </section>
+    );
   }
 
   const { character, inventory, skills } = details;
 
   return (
-    <section>
-      <PageTitle
-        title={character.name}
-        description={`${character.class} · Level ${character.level}`}
-      />
+    <section className="character-details-page">
+      <Link className="character-details-page__back" to="/characters">
+        ← Back to characters
+      </Link>
 
-      <CharacterStats character={character} />
-      <CharacterSkills skills={skills} />
-      <CharacterInventory inventory={inventory} />
+      <header className="character-details-hero">
+        <CharacterPortrait character={character} />
 
-      <Link to="/characters">Back to characters</Link>
+        <div className="character-details-hero__content">
+          <p className="character-details-hero__eyebrow">Guild adventurer</p>
+          <h1>{character.name}</h1>
+          <p className="character-details-hero__subtitle">
+            {character.class} · Level {character.level}
+          </p>
+
+          <div className="character-details-hero__badges">
+            <span>{character.hp} HP</span>
+            <span>{character.mana ?? 0} Mana</span>
+            <span>{Number(character.gold ?? 0).toLocaleString()} Gold</span>
+          </div>
+
+          <p className="character-details-hero__description">
+            A level {character.level} {character.class.toLowerCase()} currently
+            awaiting the next guild assignment. Equipment and inventory are shown
+            exactly as stored in Firebase.
+          </p>
+        </div>
+      </header>
+
+      <div className="character-details-layout">
+        <div className="character-details-layout__main">
+          <CharacterStats character={character} />
+          <CharacterSkills skills={skills} />
+          <CharacterInventory inventory={inventory} />
+        </div>
+
+        <aside>
+          <CharacterEquipment equipment={character.equipment} />
+        </aside>
+      </div>
     </section>
   );
 }
