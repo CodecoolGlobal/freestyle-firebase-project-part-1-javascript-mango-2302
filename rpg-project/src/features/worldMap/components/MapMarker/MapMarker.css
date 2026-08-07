@@ -1,0 +1,207 @@
+.map-marker {
+  --marker-color: var(--color-gold-light);
+  --marker-size: clamp(15px, 2.6cqw, 27px);
+
+  position: absolute;
+  z-index: 2;
+}
+
+.map-marker:hover,
+.map-marker:focus-within {
+  z-index: 50;
+}
+
+.map-marker__link {
+  position: absolute;
+  display: grid;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  place-items: center;
+  color: var(--marker-color);
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--marker-color);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 35%),
+    rgba(9, 8, 6, 0.9);
+  box-shadow:
+    0 0 calc(var(--marker-size) * 0.3) var(--marker-color),
+    0 0 calc(var(--marker-size) * 0.65) rgba(0, 0, 0, 0.9);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.map-marker__link:hover,
+.map-marker__link:focus-visible {
+  color: #fff8dc;
+  outline: none;
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow:
+    0 0 calc(var(--marker-size) * 0.45) var(--marker-color),
+    0 0 calc(var(--marker-size) * 0.9) var(--marker-color);
+}
+
+.map-marker__symbol {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(8px, 1.15cqw, 13px);
+  line-height: 1;
+  text-shadow: 0 0 5px currentColor;
+}
+
+.map-marker__pulse {
+  position: absolute;
+  inset: calc(var(--marker-size) * -0.2);
+  border: 1px solid var(--marker-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: map-marker-pulse 2.2s ease-out infinite;
+}
+
+.map-marker__tooltip {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  width: 240px;
+  padding: 16px;
+  color: var(--color-text);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.96);
+  border: 1px solid var(--marker-color);
+  border-radius: var(--border-radius-medium);
+  background: linear-gradient(rgba(9, 8, 6, 0.98), rgba(25, 22, 17, 0.98));
+  box-shadow:
+    0 18px 35px rgba(0, 0, 0, 0.75),
+    0 0 18px color-mix(in srgb, var(--marker-color) 35%, transparent);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms ease;
+}
+
+.map-marker__tooltip::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  content: "";
+  border-right: 1px solid var(--marker-color);
+  border-bottom: 1px solid var(--marker-color);
+  background: #191611;
+  transform: translate(-50%, -6px) rotate(45deg);
+}
+
+.map-marker__link:hover .map-marker__tooltip,
+.map-marker__link:focus-visible .map-marker__tooltip {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.map-marker__tooltip h2 {
+  margin: 4px 0 10px;
+  color: var(--color-gold-light);
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.map-marker__tooltip p {
+  margin: 0;
+}
+
+.map-marker__difficulty {
+  color: var(--marker-color);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.map-marker__rewards {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--color-border);
+}
+
+.map-marker__details {
+  display: block;
+  margin-top: 12px;
+  color: var(--color-gold-light);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.map-marker--easy {
+  --marker-color: #62cf7d;
+}
+
+.map-marker--medium {
+  --marker-color: #e2bd54;
+}
+
+.map-marker--hard {
+  --marker-color: #e48642;
+}
+
+.map-marker--extreme {
+  --marker-color: #e34f4f;
+}
+
+.map-marker--nightmare {
+  --marker-color: #a86bea;
+}
+
+.map-marker--mythic {
+  --marker-color: #6fccea;
+}
+
+@keyframes map-marker-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.6);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@media (max-width: 720px) {
+  .map-marker__tooltip {
+    width: 180px;
+    padding: 12px;
+  }
+
+  .map-marker__tooltip h2 {
+    font-size: 16px;
+  }
+
+  .map-marker__rewards {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-marker__pulse {
+    animation: none;
+  }
+
+  .map-marker__link,
+  .map-marker__tooltip {
+    transition: none;
+  }
+}

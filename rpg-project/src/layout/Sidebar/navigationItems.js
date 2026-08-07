@@ -12,6 +12,10 @@ export const navigationItems = [
     label: "Dungeons",
   },
   {
+    path: "/world-map",
+    label: "World Map",
+  },
+  {
     path: "/quests",
     label: "Quests",
   },

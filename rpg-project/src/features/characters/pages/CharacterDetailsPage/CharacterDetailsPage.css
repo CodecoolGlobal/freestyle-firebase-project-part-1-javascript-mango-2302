@@ -1,0 +1,132 @@
+.character-details-page {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.character-details-page__back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--color-gold-light);
+  text-decoration: none;
+}
+
+.character-details-hero {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background:
+    linear-gradient(100deg, rgba(9, 8, 6, 0.84), rgba(25, 22, 17, 0.76)),
+    url("../../../../assets/backgrounds/characters-background.jpg") center / cover;
+  box-shadow: var(--shadow-panel);
+}
+
+.character-details-hero__eyebrow {
+  margin: 0 0 7px;
+  color: var(--color-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.character-details-hero h1 {
+  margin: 0;
+  color: var(--color-gold-light);
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 0.95;
+}
+
+.character-details-hero__subtitle {
+  margin: 14px 0 20px;
+  color: var(--color-text);
+  font-size: 1.25rem;
+}
+
+.character-details-hero__quick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.character-details-hero__quick-stats span {
+  padding: 8px 11px;
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 999px;
+  background: rgba(9, 8, 6, 0.62);
+  color: var(--color-gold-light);
+  font-size: 0.8rem;
+}
+
+.character-details-hero__resources {
+  display: grid;
+  gap: 13px;
+  max-width: 620px;
+  margin-bottom: 18px;
+}
+
+.character-details-resource > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.character-details-resource strong { color: var(--color-text); }
+.character-details-resource > div:last-child { height: 9px; overflow: hidden; border-radius: 999px; background: rgba(5, 4, 3, 0.76); }
+.character-details-resource > div:last-child span { display: block; height: 100%; border-radius: inherit; }
+.character-details-resource--health > div:last-child span { background: linear-gradient(90deg, #743a3a, #bd6255); }
+.character-details-resource--mana > div:last-child span { background: linear-gradient(90deg, #334d78, #5c86c4); }
+
+.character-details-hero__description {
+  max-width: 720px;
+  margin-top: 22px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.character-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(270px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.character-details-layout__main {
+  display: grid;
+  gap: 24px;
+}
+
+.character-details-layout aside {
+  position: sticky;
+  top: 24px;
+}
+
+.character-details-page__error {
+  padding: 50px;
+  border: 1px solid var(--color-danger);
+  border-radius: 12px;
+  background: rgba(166, 66, 66, 0.1);
+}
+
+.character-details-page__error a {
+  color: var(--color-gold-light);
+}
+
+@media (max-width: 950px) {
+  .character-details-hero,
+  .character-details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .character-details-layout aside {
+    position: static;
+  }
+}

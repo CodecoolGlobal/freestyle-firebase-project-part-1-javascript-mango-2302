@@ -15,7 +15,7 @@ export async function getCharacters() {
 }
 
 export async function getCharacterDetails(characterId) {
-  const id = Number(characterId);
+  const normalizedId = String(characterId);
 
   const [characters, items, inventoryEntries, skills] = await Promise.all([
     getCollection("characters"),
@@ -24,22 +24,26 @@ export async function getCharacterDetails(characterId) {
     getCollection("skills"),
   ]);
 
-  const character = characters.find((character) => character.id === id);
+  const character = characters.find(
+    (currentCharacter) => String(currentCharacter.id) === normalizedId,
+  );
 
   if (!character) {
     return null;
   }
 
-  const itemsById = new Map(items.map((item) => [item.id, item]));
+  const itemsById = new Map(items.map((item) => [String(item.id), item]));
 
   const characterInventory = inventoryEntries
-    .filter((entry) => entry.characterId === id)
+    .filter((entry) => String(entry.characterId) === normalizedId)
     .map((entry) => ({
       ...entry,
-      item: itemsById.get(entry.itemId),
+      item: itemsById.get(String(entry.itemId)),
     }));
 
-  const characterSkills = skills.filter((skill) => skill.characterId === id);
+  const characterSkills = skills.filter(
+    (skill) => String(skill.characterId) === normalizedId,
+  );
 
   return {
     character,
