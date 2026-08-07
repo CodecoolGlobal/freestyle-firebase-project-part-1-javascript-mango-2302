@@ -58,6 +58,12 @@ function EventsPage() {
               <div className="selected-event">
                 <h2>{selectedEvent.title}</h2>
                 <p>{selectedEvent.description}</p>
+                <div className="event-effects">
+                  <p>HP: {selectedEvent.hp}</p>
+                  <p>MP: {selectedEvent.mp}</p>
+                  <p>Gold: {selectedEvent.gold}</p>
+                  <p>XP: {selectedEvent.xp}</p>
+                </div>
               </div>
             )}
           </div>
