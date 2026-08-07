@@ -6,78 +6,29 @@
   box-shadow: var(--shadow-panel);
 }
 
-.character-panel__heading p {
-  margin: 0 0 5px;
-  color: var(--color-text-muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+.character-panel__heading p { margin: 0 0 5px; color: var(--color-text-muted); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.character-panel__heading h2 { margin: 0 0 24px; color: var(--color-gold-light); }
 
-.character-panel__heading h2 {
-  margin: 0 0 24px;
-  color: var(--color-gold-light);
-}
+.character-vitals { display: grid; gap: 18px; }
+.character-vital > div:first-child,
+.character-experience > div:first-child { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.character-vital span,
+.character-experience span { color: var(--color-text-muted); }
+.character-vital strong,
+.character-experience strong { color: var(--color-text); }
+.character-vital__track,
+.character-experience__track { height: 10px; overflow: hidden; border-radius: 999px; background: #0c0b08; }
+.character-vital__track span,
+.character-experience__track span { display: block; height: 100%; border-radius: inherit; }
+.character-vital--health .character-vital__track span { background: linear-gradient(90deg, #743a3a, #bd6255); }
+.character-vital--mana .character-vital__track span { background: linear-gradient(90deg, #334d78, #5c86c4); }
 
-.character-stats__list {
-  display: grid;
-  gap: 18px;
-}
+.character-attributes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+.character-attributes div { padding: 16px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: rgba(9, 8, 6, 0.42); text-align: center; }
+.character-attributes dt { color: var(--color-text-muted); font-size: 0.72rem; text-transform: uppercase; }
+.character-attributes dd { margin: 6px 0 0; color: var(--color-gold-light); font-size: 1.35rem; font-weight: 700; }
+.character-experience__track span { background: linear-gradient(90deg, #806025, var(--color-gold)); }
 
-.character-stat > div:first-child {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.character-stat span {
-  color: var(--color-text-muted);
-}
-
-.character-stat strong {
-  color: var(--color-text);
-}
-
-.character-stat__track {
-  height: 9px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #0c0b08;
-}
-
-.character-stat__fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-}
-
-.character-stat__fill--health { background: linear-gradient(90deg, #743a3a, #bd6255); }
-.character-stat__fill--mana { background: linear-gradient(90deg, #334d78, #5c86c4); }
-.character-stat__fill--attack { background: linear-gradient(90deg, #795128, #d09a4d); }
-.character-stat__fill--defense { background: linear-gradient(90deg, #42504c, #7b9b91); }
-
-.character-stats__meta {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin: 24px 0 0;
-}
-
-.character-stats__meta div {
-  padding: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: rgba(9, 8, 6, 0.42);
-}
-
-.character-stats__meta dt {
-  color: var(--color-text-muted);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-}
-
-.character-stats__meta dd {
-  margin: 5px 0 0;
-  color: var(--color-gold-light);
-  font-weight: 700;
+@media (max-width: 650px) {
+  .character-attributes { grid-template-columns: repeat(2, 1fr); }
 }
