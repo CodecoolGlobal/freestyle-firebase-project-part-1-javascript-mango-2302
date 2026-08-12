@@ -8,6 +8,10 @@ export const navigationItems = [
     label: "Characters",
   },
   {
+    path: "/adventure-history",
+    label: "Adventure History",
+  },
+  {
     path: "/dungeons",
     label: "Dungeons",
   },

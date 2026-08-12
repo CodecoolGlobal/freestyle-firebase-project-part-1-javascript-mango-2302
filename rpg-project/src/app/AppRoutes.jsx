@@ -7,7 +7,7 @@ import { CharactersPage, CharacterDetailsPage } from "../features/characters";
 import DungeonsPage from "../features/dungeons/pages/DungeonsPage/DungeonsPage.jsx";
 import DungeonDetailsPage from "../features/dungeons/pages/DungeonDetailsPage/DungeonDetailsPage.jsx";
 import WorldMapPage from "../features/worldMap/pages/WorldMapPage/WorldMapPage.jsx";
-
+import AdventureHistoryPage from "../features/adventureHistory/pages/AdventureHistoryPage/AdventureHistoryPage.jsx";
 import QuestsPage from "../features/quests/pages/QuestsPage/QuestsPage.jsx";
 import EventsPage from "../features/events/pages/EventsPage/EventsPage.jsx";
 import DashboardPage from "../features/dashboard/pages/DashboardPage/DashboardPage.jsx";
@@ -30,7 +30,7 @@ function AppRoutes() {
         <Route path="dungeons" element={<DungeonsPage />} />
         <Route path="dungeons/:dungeonId" element={<DungeonDetailsPage />} />
         <Route path="world-map" element={<WorldMapPage />} />
-
+        <Route path="adventure-history" element={<AdventureHistoryPage />} />
         <Route path="quests" element={<QuestsPage />} />
         <Route path="events" element={<EventsPage />} />
         <Route path="shop" element={<ShopPage />} />
