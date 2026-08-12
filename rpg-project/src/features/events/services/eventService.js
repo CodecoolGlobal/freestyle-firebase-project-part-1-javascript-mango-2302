@@ -1,4 +1,4 @@
-import { get, ref } from "firebase/database";
+import { get, ref, update } from "firebase/database";
 import { database } from "../../../firebase/database.js";
 
 export async function getEvents() {
@@ -16,4 +16,9 @@ export function getRandomEvent(events) {
   }
   const randomIndex = Math.floor(Math.random() * events.length);
   return events[randomIndex];
+}
+
+export async function updateCharacterAfterEvent(firebaseKey, updatedStats) {
+  const characterRef = ref(database, `characters/${firebaseKey}`);
+  await update(characterRef, updatedStats);
 }

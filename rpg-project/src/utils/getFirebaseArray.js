@@ -3,8 +3,8 @@ export default function getFirebaseArray(data) {
     return [];
   }
 
-  return Object.entries(data).map(([id, value]) => ({
-    id,
+  return Object.entries(data).map(([firebaseKey, value]) => ({
+    firebaseKey,
     ...value,
   }));
 }
