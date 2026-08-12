@@ -4,7 +4,7 @@ import { getMapPosition } from "../../data/mapPositions.js";
 
 import "./WorldMap.css";
 
-function WorldMap({ dungeons }) {
+function WorldMap({ dungeons, characterLevel }) {
   return (
     <section className="world-map" aria-label="Dungeon world map">
       <img
@@ -28,6 +28,7 @@ function WorldMap({ dungeons }) {
               key={dungeon.firebaseId}
               dungeon={dungeon}
               position={position}
+              characterLevel={characterLevel}
             />
           );
         })}

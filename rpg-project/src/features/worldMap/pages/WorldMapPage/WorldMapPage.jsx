@@ -11,6 +11,10 @@ function WorldMapPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Ideiglenes tesztérték. Feltöltés előtt lecseréljük
+  // a másik funkció által kiválasztott karakter szintjére.
+  const [testCharacterLevel, setTestCharacterLevel] = useState(1);
+
   useEffect(() => {
     async function loadDungeons() {
       try {
@@ -33,6 +37,25 @@ function WorldMapPage() {
         description="Explore the realm and discover its dangerous dungeons."
       />
 
+      <div className="world-map-page__test-controls">
+        <label htmlFor="test-character-level">
+          Temporary test character level:
+        </label>
+
+        <input
+          id="test-character-level"
+          type="number"
+          min="1"
+          max="100"
+          value={testCharacterLevel}
+          onChange={(event) =>
+            setTestCharacterLevel(Math.max(1, Number(event.target.value) || 1))
+          }
+        />
+
+        <span>This test control will be removed before upload.</span>
+      </div>
+
       {loading && (
         <p className="world-map-page__status">Loading world map...</p>
       )}
@@ -48,7 +71,7 @@ function WorldMapPage() {
       )}
 
       {!loading && !error && dungeons.length > 0 && (
-        <WorldMap dungeons={dungeons} />
+        <WorldMap dungeons={dungeons} characterLevel={testCharacterLevel} />
       )}
     </section>
   );
