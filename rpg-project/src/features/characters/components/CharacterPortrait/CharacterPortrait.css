@@ -17,6 +17,10 @@
   aspect-ratio: 1 / 1;
 }
 
+.character-portrait--large img {
+  object-position: center;
+}
+
 .character-portrait img {
   width: 100%;
   height: 100%;
