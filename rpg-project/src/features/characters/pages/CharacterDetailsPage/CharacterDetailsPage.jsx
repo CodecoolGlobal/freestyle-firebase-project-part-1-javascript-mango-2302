@@ -8,6 +8,7 @@ import CharacterPortrait from "../../components/CharacterPortrait";
 import CharacterSkills from "../../components/CharacterSkills";
 import CharacterStats from "../../components/CharacterStats";
 import { getCharacterDetails } from "../../services/characterService";
+import getCharacterVitals from "../../utils/getCharacterVitals";
 
 import "./CharacterDetailsPage.css";
 
@@ -55,6 +56,8 @@ function CharacterDetailsPage() {
   }
 
   const { character, inventory, skills } = details;
+  const { currentHp, currentMana, maxHp, maxMana, hpPercent, manaPercent } =
+    getCharacterVitals(character);
 
   return (
     <section className="character-details-page">
@@ -72,9 +75,20 @@ function CharacterDetailsPage() {
             {character.class} · Level {character.level}
           </p>
 
-          <div className="character-details-hero__badges">
-            <span>{character.hp} HP</span>
-            <span>{character.mana ?? 0} Mana</span>
+          <div className="character-details-hero__resources">
+            <div className="character-details-resource character-details-resource--health">
+              <div><span>HP</span><strong>{currentHp} / {maxHp}</strong></div>
+              <div><span style={{ width: `${hpPercent}%` }} /></div>
+            </div>
+            <div className="character-details-resource character-details-resource--mana">
+              <div><span>Mana</span><strong>{currentMana} / {maxMana}</strong></div>
+              <div><span style={{ width: `${manaPercent}%` }} /></div>
+            </div>
+          </div>
+
+          <div className="character-details-hero__quick-stats">
+            <span>{Number(character.attack ?? 0)} Attack</span>
+            <span>{Number(character.defense ?? 0)} Defense</span>
             <span>{Number(character.gold ?? 0).toLocaleString()} Gold</span>
           </div>
 

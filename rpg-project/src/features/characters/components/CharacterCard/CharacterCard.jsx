@@ -2,11 +2,13 @@ import { Link } from "react-router-dom";
 
 import CharacterPortrait from "../CharacterPortrait";
 import { hasEquipment } from "../../utils/filterCharacters";
+import getCharacterVitals from "../../utils/getCharacterVitals";
 
 import "./CharacterCard.css";
 
 function CharacterCard({ character }) {
-  const hpPercent = Math.min(100, Math.max(0, Number(character.hp) || 0));
+  const { currentHp, currentMana, maxHp, maxMana, hpPercent, manaPercent } =
+    getCharacterVitals(character);
 
   return (
     <article className="character-card">
@@ -29,21 +31,24 @@ function CharacterCard({ character }) {
           </span>
         </div>
 
-        <div
-          className="character-card__health"
-          aria-label={`HP ${character.hp}`}
-        >
-          <div>
-            <span>Health</span>
-            <strong>{character.hp}</strong>
+        <div className="character-card__resources">
+          <div
+            className="character-card__resource"
+            aria-label={`HP ${currentHp} out of ${maxHp}`}
+          >
+            <div><span>HP</span><strong>{currentHp} / {maxHp}</strong></div>
+            <div className="character-card__bar">
+              <span style={{ width: `${hpPercent}%` }} />
+            </div>
           </div>
-
-          <div className="character-card__bar">
-            <span
-              style={{
-                width: `${hpPercent}%`,
-              }}
-            />
+          <div
+            className="character-card__resource"
+            aria-label={`Mana ${currentMana} out of ${maxMana}`}
+          >
+            <div><span>Mana</span><strong>{currentMana} / {maxMana}</strong></div>
+            <div className="character-card__bar character-card__bar--mana">
+              <span style={{ width: `${manaPercent}%` }} />
+            </div>
           </div>
         </div>
 
