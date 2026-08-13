@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-
+import { getStarterBackstory } from "../../data/starterBackstories.js";
 import useAuth from "../../../auth/hooks/useAuth.js";
 import { getCharacters } from "../../../characters/services/characterService.js";
 import { getCharacterImage } from "../../../characters/utils/characterImages.js";
@@ -159,8 +159,7 @@ function StarterSelectionPage() {
                 <strong>{character.name}</strong>
                 <span className="starter-card__class">{character.class}</span>
                 <span className="starter-card__story">
-                  A chosen {character.class?.toLowerCase()} standing at the
-                  threshold of darkness, ready to forge a new legend.
+                  {getStarterBackstory(character)}
                 </span>
                 <span className="starter-card__choice">
                   {isSelected ? "Chosen by fate" : "Choose this hero"}
