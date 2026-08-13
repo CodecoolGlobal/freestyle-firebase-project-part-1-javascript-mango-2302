@@ -81,6 +81,12 @@ function CharacterDetailsPage() {
   const { currentHp, currentMana, maxHp, maxMana, hpPercent, manaPercent } =
     getCharacterVitals(character);
 
+  const equippedItemIds = new Set(
+    Object.values(character.equipment ?? {})
+      .filter(Boolean)
+      .map(String),
+  );
+
   return (
     <section className="character-details-page">
       <Link className="character-details-page__back" to="/characters">
@@ -140,7 +146,11 @@ function CharacterDetailsPage() {
         <div className="character-details-layout__main">
           <CharacterStats character={character} />
           <CharacterSkills skills={skills} />
-          <CharacterInventory inventory={inventory} onEquip={handleEquip} />
+          <CharacterInventory
+            inventory={inventory}
+            onEquip={handleEquip}
+            equippedItemIds={equippedItemIds}
+          />
         </div>
 
         <aside>
