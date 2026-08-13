@@ -1,6 +1,15 @@
 {
   "rules": {
-    ".read": true,
-    ".write": true
+    "playerProfiles": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['uid', 'email', 'displayName', 'starterOptions', 'onboardingComplete', 'createdAt', 'updatedAt']) && newData.child('uid').val() === $uid"
+      }
+    },
+    "$collection": {
+      ".read": "auth != null && $collection !== 'playerProfiles'",
+      ".write": "auth != null && $collection !== 'playerProfiles'"
+    }
   }
 }

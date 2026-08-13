@@ -1,0 +1,88 @@
+.user-menu {
+  position: fixed;
+  z-index: 99999;
+  top: 4px;
+  right: 4px;
+}
+
+.user-menu button {
+  position: relative;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  place-items: center;
+  color: #c8a45f;
+  border: 1px solid rgba(197, 151, 68, 0.45);
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(10, 8, 6, 0.86);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.user-menu button:hover {
+  color: #f0c66e;
+  border-color: #d7a852;
+  box-shadow: 0 0 22px rgba(206, 147, 53, 0.28);
+  transform: translateY(-2px);
+}
+
+.user-menu button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.user-menu svg {
+  width: 17px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.user-menu [role="tooltip"] {
+  position: absolute;
+  z-index: 100000;
+  white-space: nowrap;
+  background: #0b0907;
+  right: -2px;
+  top: calc(100% + 9px);
+  width: max-content;
+  padding: 6px 9px;
+  color: #e4d5b9;
+  border: 1px solid #5b452b;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  background: #120f0b;
+  box-shadow: 0 8px 20px #000;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.user-menu [role="tooltip"]::after {
+  position: absolute;
+  right: 12px;
+  bottom: 100%;
+  border: 5px solid transparent;
+  border-bottom-color: #5b452b;
+  content: "";
+}
+
+.user-menu button:hover [role="tooltip"],
+.user-menu button:focus-visible [role="tooltip"] {
+  opacity: 1;
+  transform: translateY(0);
+}
