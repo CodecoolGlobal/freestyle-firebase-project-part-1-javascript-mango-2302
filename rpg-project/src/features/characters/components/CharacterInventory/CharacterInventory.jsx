@@ -2,9 +2,10 @@ import "./CharacterInventory.css";
 
 const INVENTORY_CAPACITY = 12;
 
-function CharacterInventory({ inventory = [] }) {
-  const slots = Array.from({ length: INVENTORY_CAPACITY }, (_, index) =>
-    inventory[index] ?? null,
+function CharacterInventory({ inventory = [], onEquip }) {
+  const slots = Array.from(
+    { length: INVENTORY_CAPACITY },
+    (_, index) => inventory[index] ?? null,
   );
 
   return (
@@ -31,7 +32,14 @@ function CharacterInventory({ inventory = [] }) {
               <>
                 <strong>{entry.item?.name ?? "Unknown item"}</strong>
                 <small>{entry.item?.type ?? "Item"}</small>
-                <span className="inventory-slot__quantity">×{entry.quantity ?? 1}</span>
+                <span className="inventory-slot__quantity">
+                  ×{entry.quantity ?? 1}
+                </span>
+                {entry.item?.slot && (
+                  <button type="button" onClick={() => onEquip(entry.item.id)}>
+                    Equip
+                  </button>
+                )}
               </>
             ) : (
               <span className="inventory-slot__empty">Empty</span>
