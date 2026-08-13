@@ -11,7 +11,14 @@ async function getCollection(collectionName) {
 }
 
 export async function getCharacters() {
-  return getCollection("characters");
+  const [characters, items] = await Promise.all([
+    getCollection("characters"),
+    getCollection("items"),
+  ]);
+
+  const itemsById = new Map(items.map((item) => [String(item.id), item]));
+
+  return characters.map((character) => addEquipmentStats(character, itemsById));
 }
 
 const equipmentSlots = [
@@ -31,7 +38,7 @@ function getEntries(collection) {
   return Object.entries(collection ?? {}).filter(([, value]) => value);
 }
 
-function getEquipmentBonuses(equipment, itemsById) {
+function getEquipmentBonuses(equipment = {}, itemsById) {
   return Object.values(equipment).reduce(
     (bonuses, itemId) => {
       const item = itemsById.get(String(itemId));
@@ -49,6 +56,18 @@ function getEquipmentBonuses(equipment, itemsById) {
     },
     { hp: 0, mana: 0, attack: 0, defense: 0 },
   );
+}
+
+function addEquipmentStats(character, itemsById) {
+  const bonuses = getEquipmentBonuses(character.equipment, itemsById);
+
+  return {
+    ...character,
+    hp: Number(character.hp ?? 0) + bonuses.hp,
+    mana: Number(character.mana ?? 0) + bonuses.mana,
+    attack: Number(character.attack ?? 0) + bonuses.attack,
+    defense: Number(character.defense ?? 0) + bonuses.defense,
+  };
 }
 
 export async function equipItem({ characterId, itemId }) {
@@ -252,15 +271,7 @@ export async function getCharacterDetails(characterId) {
 
   const itemsById = new Map(items.map((item) => [String(item.id), item]));
 
-  const bonuses = getEquipmentBonuses(character.equipment, itemsById);
-
-  const charactersWithEquipmentStats = {
-    ...character,
-    hp: Number(character.hp ?? 0) + bonuses.hp,
-    mana: Number(character.mana ?? 0) + bonuses.mana,
-    attack: Number(character.attack ?? 0) + bonuses.attack,
-    defense: Number(character.defense ?? 0) + bonuses.defense,
-  };
+  const characterWithEquipmentStats = addEquipmentStats(character, itemsById);
 
   const characterInventory = inventoryEntries
     .filter((entry) => String(entry.characterId) === normalizedId)
@@ -274,7 +285,7 @@ export async function getCharacterDetails(characterId) {
   );
 
   return {
-    character: charactersWithEquipmentStats,
+    character: characterWithEquipmentStats,
     inventory: characterInventory,
     skills: characterSkills,
   };

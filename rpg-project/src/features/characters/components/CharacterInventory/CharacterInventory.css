@@ -48,7 +48,11 @@
 .inventory-slot--filled {
   border-style: solid;
   border-color: var(--color-gold-dark);
-  background: linear-gradient(145deg, rgba(198, 154, 58, 0.1), rgba(9, 8, 6, 0.55));
+  background: linear-gradient(
+    145deg,
+    rgba(198, 154, 58, 0.1),
+    rgba(9, 8, 6, 0.55)
+  );
 }
 
 .inventory-slot strong {
@@ -59,6 +63,11 @@
 .inventory-slot small {
   margin-top: 5px;
   color: var(--color-text-muted);
+}
+
+.inventory-slot button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .inventory-slot__quantity {
@@ -80,4 +89,35 @@
   .character-inventory__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.inventory-slot button {
+  justify-self: center;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 4px;
+  background: rgba(198, 154, 58, 0.1);
+  color: var(--color-gold-light);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.inventory-slot button:not(:disabled):hover {
+  border-color: var(--color-gold-light);
+  background: var(--color-gold-soft);
+}
+
+.inventory-slot button:disabled {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
 }
