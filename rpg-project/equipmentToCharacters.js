@@ -8,6 +8,7 @@ const emptyEquipment = {
   helmet: "",
   shield: "",
   weapon: "",
+  boots: "",
 };
 
 async function addEquipmentToCharacters() {
