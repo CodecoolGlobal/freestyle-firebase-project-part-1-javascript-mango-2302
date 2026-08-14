@@ -7,8 +7,12 @@ import CharacterInventory from "../../components/CharacterInventory";
 import CharacterPortrait from "../../components/CharacterPortrait";
 import CharacterSkills from "../../components/CharacterSkills";
 import CharacterStats from "../../components/CharacterStats";
-import { getCharacterDetails } from "../../services/characterService";
 import getCharacterVitals from "../../utils/getCharacterVitals";
+import {
+  equipItem,
+  unequipItem,
+  getCharacterDetails,
+} from "../../services/characterService";
 
 import "./CharacterDetailsPage.css";
 
@@ -19,25 +23,43 @@ function CharacterDetailsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
-  useEffect(() => {
-    async function loadDetails() {
-      try {
-        const data = await getCharacterDetails(characterId);
-
-        if (!data) {
-          setErrorMessage("Character not found.");
-          return;
-        }
-
-        setDetails(data);
-      } catch (error) {
-        console.error(error);
-        setErrorMessage("Could not load character details.");
-      } finally {
-        setIsLoading(false);
-      }
+  async function handleEquip(itemId) {
+    try {
+      await equipItem({ characterId, itemId });
+      await loadDetails();
+    } catch (error) {
+      setErrorMessage(error.message);
     }
+  }
 
+  async function handleUnequip(slot) {
+    try {
+      await unequipItem({ characterId, slot });
+      await loadDetails();
+    } catch (error) {
+      setErrorMessage(error.message);
+    }
+  }
+
+  async function loadDetails() {
+    try {
+      const data = await getCharacterDetails(characterId);
+
+      if (!data) {
+        setErrorMessage("Character not found.");
+        return;
+      }
+
+      setDetails(data);
+    } catch (error) {
+      console.error(error);
+      setErrorMessage("Could not load character details.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
     loadDetails();
   }, [characterId]);
 
@@ -59,6 +81,12 @@ function CharacterDetailsPage() {
   const { currentHp, currentMana, maxHp, maxMana, hpPercent, manaPercent } =
     getCharacterVitals(character);
 
+  const equippedItemIds = new Set(
+    Object.values(character.equipment ?? {})
+      .filter(Boolean)
+      .map(String),
+  );
+
   return (
     <section className="character-details-page">
       <Link className="character-details-page__back" to="/characters">
@@ -77,12 +105,26 @@ function CharacterDetailsPage() {
 
           <div className="character-details-hero__resources">
             <div className="character-details-resource character-details-resource--health">
-              <div><span>HP</span><strong>{currentHp} / {maxHp}</strong></div>
-              <div><span style={{ width: `${hpPercent}%` }} /></div>
+              <div>
+                <span>HP</span>
+                <strong>
+                  {currentHp} / {maxHp}
+                </strong>
+              </div>
+              <div>
+                <span style={{ width: `${hpPercent}%` }} />
+              </div>
             </div>
             <div className="character-details-resource character-details-resource--mana">
-              <div><span>Mana</span><strong>{currentMana} / {maxMana}</strong></div>
-              <div><span style={{ width: `${manaPercent}%` }} /></div>
+              <div>
+                <span>Mana</span>
+                <strong>
+                  {currentMana} / {maxMana}
+                </strong>
+              </div>
+              <div>
+                <span style={{ width: `${manaPercent}%` }} />
+              </div>
             </div>
           </div>
 
@@ -94,8 +136,8 @@ function CharacterDetailsPage() {
 
           <p className="character-details-hero__description">
             A level {character.level} {character.class.toLowerCase()} currently
-            awaiting the next guild assignment. Equipment and inventory are shown
-            exactly as stored in Firebase.
+            awaiting the next guild assignment. Equipment and inventory are
+            shown exactly as stored in Firebase.
           </p>
         </div>
       </header>
@@ -104,11 +146,18 @@ function CharacterDetailsPage() {
         <div className="character-details-layout__main">
           <CharacterStats character={character} />
           <CharacterSkills skills={skills} />
-          <CharacterInventory inventory={inventory} />
+          <CharacterInventory
+            inventory={inventory}
+            onEquip={handleEquip}
+            equippedItemIds={equippedItemIds}
+          />
         </div>
 
         <aside>
-          <CharacterEquipment equipment={character.equipment} />
+          <CharacterEquipment
+            equipment={character.equipment}
+            onUnequip={handleUnequip}
+          />
         </aside>
       </div>
     </section>
